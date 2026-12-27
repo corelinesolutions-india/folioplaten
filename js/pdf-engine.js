@@ -446,7 +446,7 @@ export async function generateResumePdf(state) {
     }
   }
 
-  const bytes = await pdfDoc.save();
+  const bytes = await pdfDoc.save({ useObjectStreams: false });
   const filename = makeFileName(nameStr, state.wording);
   return {
     bytes,
@@ -455,4 +455,57 @@ export async function generateResumePdf(state) {
     usedFallback,
     replacedChars: fallbackTracker.replaced,
   };
+}
+
+// Pure deterministic page-count estimator in PDF points (matches pdf-lib output on both desktop & mobile)
+export function estimatePdfPages(state) {
+  const paper = PAPER_SIZES[state.paper] || PAPER_SIZES.letter;
+  const m = getLayoutMetrics(state.layout);
+  const contentW = paper.widthPt - m.marginX * 2;
+  const usableH = paper.heightPt - m.marginTop - m.marginBottom;
+  const charsPerLine = Math.max(45, Math.floor(contentW / (m.bodySize * 0.5)));
+
+  const wrapCount = (text, indentChars = 0) => {
+    const clean = String(text || "").replace(/\s+/g, " ").trim();
+    if (!clean) return 0;
+    return Math.max(1, Math.ceil(clean.length / Math.max(30, charsPerLine - indentChars)));
+  };
+
+  let pages = 1;
+  let used = m.nameSize + (state.contact?.title?.trim() ? m.titleSize + 5 : 0) + m.contactSize + 10;
+
+  const consume = (h) => {
+    if (used + h > usableH) {
+      pages += 1;
+      used = h;
+    } else {
+      used += h;
+    }
+  };
+
+  for (const sec of state.sections || []) {
+    if (!sec.heading) continue;
+    if (sec.type === "summary" || sec.type === "skills") {
+      const lines = wrapCount(sec.text);
+      if (lines === 0) continue;
+      consume(m.sectionGap + m.headingSize + 8 + lines * m.lineHeight);
+    } else if (sec.type === "entries") {
+      const entries = (sec.entries || []).filter(
+        (e) => String(e.role || "").trim() || String(e.org || "").trim() || (e.bullets || []).some((b) => String(b || "").trim())
+      );
+      if (entries.length === 0) continue;
+      consume(m.sectionGap + m.headingSize + 8);
+      for (let i = 0; i < entries.length; i++) {
+        const e = entries[i];
+        let eh = (i > 0 ? m.entryGap : 0) + m.lineHeight;
+        if (e.org || e.location) eh += m.lineHeight - 1;
+        for (const b of e.bullets || []) {
+          const bl = wrapCount(b, 3);
+          if (bl > 0) eh += bl * m.lineHeight + m.bulletGap;
+        }
+        consume(eh);
+      }
+    }
+  }
+  return pages;
 }
