@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-preset="cv-template">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple CV Template, Editable with PDF Download | Folioplaten</title>
+  <meta name="description" content="A clean CV template on A4 with a personal statement and clear sections. Edit it in your browser and download the PDF free." />
+  <meta name="google-site-verification" content="tOJptyvaE9GlFDanRX7YAf15_Y9Ti-y9KfUM5iKymT0" />
+  <link rel="canonical" href="https://folioplaten.vercel.app/cv-template" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#8B1E3F" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Folioplaten" />
+  <meta property="og:title" content="Simple CV Template, Editable with PDF Download | Folioplaten" />
+  <meta property="og:description" content="A clean CV template on A4 with a personal statement and clear sections. Edit it in your browser and download the PDF free." />
+  <meta property="og:url" content="https://folioplaten.vercel.app/cv-template" />
+  <meta property="og:image" content="https://folioplaten.vercel.app/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Simple CV Template, Editable with PDF Download | Folioplaten" />
+  <meta name="twitter:description" content="A clean CV template on A4 with a personal statement and clear sections. Edit it in your browser and download the PDF free." />
+  <meta name="twitter:image" content="https://folioplaten.vercel.app/og.jpg" />
+  <link rel="preload" href="/fonts/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://folioplaten.vercel.app/"},{"@type":"ListItem","position":2,"name":"Simple CV template","item":"https://folioplaten.vercel.app/cv-template"}]},{"@type":"WebApplication","name":"Folioplaten — Simple CV template","url":"https://folioplaten.vercel.app/cv-template","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I add a Projects or Certifications section?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click Add section near the top of the form to insert Projects, Certifications or References."}},{"@type":"Question","name":"Will my edits still be here if I close the tab?","acceptedAnswer":{"@type":"Answer","text":"Yes. Once you edit the sample, your draft is saved automatically in your browser's localStorage until you reset it."}},{"@type":"Question","name":"Can I print the CV straight from the page?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click Print to generate the exact A4 PDF and open your browser's print dialog."}}]}]}</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/">
+        <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="12" fill="#E6EAD3"/>
+          <rect x="14" y="8" width="36" height="36" rx="2" fill="#FFFDF8" stroke="#5C6350" stroke-width="2"/>
+          <rect x="19" y="15" width="18" height="4" rx="1" fill="#8B1E3F"/>
+          <rect x="19" y="23" width="24" height="3" rx="1" fill="#454B3C"/>
+          <rect x="6" y="42" width="52" height="12" rx="4" fill="#3B4036"/>
+          <circle cx="8" cy="48" r="4" fill="#D3D8BE" stroke="#3B4036" stroke-width="2"/>
+          <circle cx="56" cy="48" r="4" fill="#D3D8BE" stroke="#3B4036" stroke-width="2"/>
+        </svg>
+        <span>Folioplaten</span>
+      </a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/">Resume</a>
+        <a href="/cv-maker">CV Maker</a>
+        <a href="/ats-resume">ATS</a>
+        <a href="/student-resume">Student</a>
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="hero-head">
+        <h1>Simple CV template</h1>
+        <p class="hero-sub">Editable A4 CV template in Compact layout with a personal statement, experience, education, and skills ready to download.</p>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="controls-top" aria-label="Document actions and setup">
+          <div class="action-row">
+            <button type="button" id="download-pdf-btn" class="btn-primary">Download sample PDF</button>
+            <button type="button" id="print-pdf-btn" class="btn-secondary">Print</button>
+            <button type="button" id="switch-wording-btn" class="btn-secondary">Switch to resume</button>
+          </div>
+
+          <div class="utility-row">
+            <button type="button" id="save-draft-btn" class="utility-link">Save draft</button>
+            <button type="button" id="copy-link-btn" class="utility-link">Copy link</button>
+            <button type="button" id="reset-sample-btn" class="utility-link">Reset to sample</button>
+            <button type="button" id="add-section-toggle" class="utility-link" aria-expanded="false" aria-controls="add-section-bar">Add section</button>
+          </div>
+
+          <div id="add-section-bar" class="add-section-bar" hidden>
+            <div class="chip-row">
+              <button type="button" class="mini-key" data-add-section="summary">Summary</button>
+              <button type="button" class="mini-key" data-add-section="projects">Projects</button>
+              <button type="button" class="mini-key" data-add-section="certifications">Certifications</button>
+              <button type="button" class="mini-key" data-add-section="references">References</button>
+            </div>
+          </div>
+
+          <p class="trust-line">Runs in your browser — nothing uploaded, no sign-up, no watermark.</p>
+
+          <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+          <div id="length-warning" class="length-warning" role="status" aria-live="polite" hidden></div>
+          <div id="undo-toast" class="undo-toast" role="status" aria-live="polite" hidden></div>
+
+          <div class="keys-panel" aria-label="Layout, paper size, and wording">
+            <div class="key-band">
+              <span class="key-band-label" id="lbl-layout">Layout</span>
+              <div id="layout-keys" class="chip-row" role="group" aria-labelledby="lbl-layout">
+                <button type="button" class="seg-key" data-layout="classic" aria-pressed="true">Classic</button>
+                <button type="button" class="seg-key" data-layout="compact" aria-pressed="false">Compact</button>
+                <button type="button" class="seg-key" data-layout="ats" aria-pressed="false">ATS</button>
+              </div>
+            </div>
+            <div class="key-band">
+              <span class="key-band-label" id="lbl-paper">Paper size</span>
+              <div id="paper-keys" class="chip-row" role="group" aria-labelledby="lbl-paper">
+                <button type="button" class="seg-key" data-paper="letter" aria-pressed="false">US Letter</button>
+                <button type="button" class="seg-key" data-paper="a4" aria-pressed="true">A4</button>
+              </div>
+            </div>
+            <div class="key-band">
+              <span class="key-band-label" id="lbl-wording">Wording</span>
+              <div id="wording-keys" class="chip-row" role="group" aria-labelledby="lbl-wording">
+                <button type="button" class="seg-key" data-wording="resume" aria-pressed="false">Resume</button>
+                <button type="button" class="seg-key" data-wording="cv" aria-pressed="true">CV</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="platen-stage" aria-label="Live document preview on typewriter platen">
+          <div class="platen-deck">
+            <div class="platen-topbar">
+              <div class="platen-status">
+                <span>Live page preview</span>
+                <span id="page-count-badge" class="page-count-badge">1 page</span>
+              </div>
+              <a class="mobile-edit-jump" href="#editor-form">Edit CV</a>
+            </div>
+
+            <div class="sheet-frame">
+              <div class="manila-backing" aria-hidden="true"></div>
+              <div class="resume-sheet-wrap">
+                <span id="sample-tag" class="sample-tag">Sample</span>
+                <div id="resume-sheet" class="resume-sheet" data-layout="classic" data-paper="a4"></div>
+              </div>
+            </div>
+
+            <div class="platen-roller-assembly">
+              <svg class="platen-svg" viewBox="0 0 640 72" role="img" aria-label="Typewriter platen roller holding the resume sheet">
+  <defs>
+    <linearGradient id="fp-rubber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#535A4C"/>
+      <stop offset="28%" stop-color="#3B4036"/>
+      <stop offset="78%" stop-color="#2D3129"/>
+      <stop offset="100%" stop-color="#222620"/>
+    </linearGradient>
+    <linearGradient id="fp-metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EEF0E4"/>
+      <stop offset="50%" stop-color="#B9C0A6"/>
+      <stop offset="100%" stop-color="#7B836E"/>
+    </linearGradient>
+  </defs>
+  <rect x="44" y="4" width="552" height="5" rx="2.5" fill="url(#fp-metal)" stroke="#5C6350" stroke-width="1"/>
+  <rect x="168" y="1" width="34" height="11" rx="4" fill="#2D3129" stroke="#1C2117" stroke-width="1"/>
+  <rect x="438" y="1" width="34" height="11" rx="4" fill="#2D3129" stroke="#1C2117" stroke-width="1"/>
+  <rect x="12" y="34" width="616" height="10" rx="3" fill="url(#fp-metal)" stroke="#5C6350" stroke-width="1"/>
+  <rect x="34" y="18" width="572" height="42" rx="10" fill="url(#fp-rubber)" stroke="#1C2117" stroke-width="1.5"/>
+  <rect x="48" y="24" width="544" height="4" rx="2" fill="#707867" opacity="0.5"/>
+  <circle cx="20" cy="39" r="15" fill="url(#fp-metal)" stroke="#3B4036" stroke-width="2"/>
+  <circle cx="20" cy="39" r="8" fill="#D3D8BE" stroke="#5C6350" stroke-width="1.5"/>
+  <circle cx="620" cy="39" r="15" fill="url(#fp-metal)" stroke="#3B4036" stroke-width="2"/>
+  <circle cx="620" cy="39" r="8" fill="#D3D8BE" stroke="#5C6350" stroke-width="1.5"/>
+</svg>
+              <div class="platen-spec-bar">
+                <span id="platen-spec">A4 · 210 × 297 mm · CV</span>
+                <span>Selectable text PDF</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="editor-column" aria-label="Edit resume sections and saved versions">
+          <div id="editor-form" class="editor-form"></div>
+
+          <div class="versions-panel" aria-label="Saved resume versions">
+            <h2>Saved versions (up to 5)</h2>
+            <div class="version-save-row">
+              <label class="skip-link" for="version-name-input">Version name</label>
+              <input id="version-name-input" type="text" placeholder="e.g. Operations roles" maxlength="50" />
+              <button type="button" id="save-version-btn" class="btn-secondary">Save as new version</button>
+            </div>
+            <div id="versions-list"></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="read-section" aria-labelledby="aeo-heading">
+        <h2 id="aeo-heading">About this simple CV template</h2>
+        <p class="aeo-answer">This CV template uses A4 paper, a clear personal statement at the top, and structured sections for experience, education and skills. Edit the sample text directly in your browser, reorder sections if needed, and download your finished CV as a PDF. It is free, with no sign-up, and nothing is uploaded.</p>
+
+        <h2>Resume vs CV wording by country</h2>
+        <div class="table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr><th>Country</th><th>Usual document name</th><th>Standard paper size</th><th>Common opening section</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>United States</td><td>Resume</td><td>US Letter (8.5 × 11 in)</td><td>Summary (optional)</td></tr>
+              <tr><td>Canada</td><td>Resume</td><td>US Letter (8.5 × 11 in)</td><td>Summary</td></tr>
+              <tr><td>United Kingdom</td><td>CV</td><td>A4 (210 × 297 mm)</td><td>Personal statement</td></tr>
+              <tr><td>Australia</td><td>CV or Resume</td><td>A4 (210 × 297 mm)</td><td>Personal statement or Career objective</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Can I add a Projects or Certifications section?</summary>
+            <p>Yes. Click Add section near the top of the form to insert Projects, Certifications or References.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Will my edits still be here if I close the tab?</summary>
+            <p>Yes. Once you edit the sample, your draft is saved automatically in your browser's localStorage until you reset it.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I print the CV straight from the page?</summary>
+            <p>Yes. Click Print to generate the exact A4 PDF and open your browser's print dialog.</p>
+          </details>
+        </div>
+
+        <h2>More resume and CV presets</h2>
+        <div class="related-links">
+          <a href="/">Free resume builder</a>
+          <a href="/resume-builder">Resume builder with free PDF download</a>
+          <a href="/cv-maker">Free CV maker</a>
+          <a href="/cv-builder">CV builder for UK and Australia</a>
+          <a href="/ats-resume">ATS-friendly resume builder</a>
+          <a href="/resume-template">Simple resume template</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">Folioplaten builds resumes and CVs locally in your browser. Free, no sign-up, no watermark.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Resume Builder</a>
+        <a href="/cv-maker">CV Maker</a>
+        <a href="/ats-resume">ATS Resume</a>
+        <a href="/student-resume">Student Resume</a>
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+  <script type="module" src="/js/app.js"></script>
+  <script defer src="/js/nav.js"></script>
+</body>
+</html>

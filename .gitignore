@@ -1,0 +1,4 @@
+.vercel
+node_modules
+test-pdfs
+.DS_Store
